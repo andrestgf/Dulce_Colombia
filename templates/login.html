@@ -1,0 +1,54 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administrador - Dulce Colombia</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='estilos.css') }}">
+</head>
+
+<body>
+
+    <header class="encabezado">
+        <h2>DULCE COLOMBIA</h2>
+        <nav>
+            <a href="/">Inicio</a>
+            <a href="{{ url_for('listar_productos') }}">Productos</a>
+        </nav>
+    </header>
+
+    <main class="contenedor">
+
+        <section class="carrito-contenido">
+            <h1>Acceso de administrador</h1>
+            <p>Ingresa tus credenciales para administrar la tienda.</p>
+
+            {% if error %}
+                <p style="color: #a33e2e;">{{ error }}</p>
+            {% endif %}
+
+            <form action="{{ url_for('login') }}" method="POST">
+
+                <label for="usuario">Usuario</label>
+                <input type="text" id="usuario" name="usuario" required>
+
+                <label for="contrasena">Contraseña</label>
+                <input type="password" id="contrasena" name="contrasena" required>
+
+                <button type="submit" class="boton-guardar">
+                    Iniciar sesión
+                </button>
+
+            </form>
+        </section>
+
+    </main>
+
+    <footer>
+        <h3>DULCE COLOMBIA</h3>
+        <p>El sabor de nuestra tierra.</p>
+    </footer>
+
+</body>
+</html>

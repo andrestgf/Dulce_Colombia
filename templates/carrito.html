@@ -1,0 +1,140 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi carrito - Dulce Colombia</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='estilos.css') }}">
+</head>
+
+<body>
+
+    <header class="encabezado">
+        <h2>DULCE COLOMBIA</h2>
+
+        <nav>
+            <a href="/">Inicio</a>
+            <a href="{{ url_for('listar_productos') }}">Productos</a>
+            <a href="{{ url_for('ver_carrito') }}">Mi carrito 🛒</a>
+        </nav>
+    </header>
+
+    <main class="contenedor">
+
+        <section class="titulo-productos">
+            <h1>Mi carrito de compras</h1>
+            <p>¡Tus postres favoritos están aquí!</p>
+        </section>
+
+        {% if productos %}
+
+        <section class="carrito-lista">
+
+            {% for producto in productos %}
+
+            <article class="tarjeta-producto">
+
+                <h2>{{ producto.nombre }}</h2>
+
+                <p>{{ producto.descripcion }}</p>
+
+                <p>
+                    Precio unitario:
+                    ${{ "{:,.0f}".format(producto.precio) }}
+                </p>
+
+                <h3 class="precio">
+                    Subtotal:
+                    ${{ "{:,.0f}".format(producto.subtotal) }}
+                </h3>
+
+                <p>Cantidad seleccionada:</p>
+
+                <div class="controles-cantidad">
+
+                    <form action="{{ url_for('actualizar_carrito', id=producto.id) }}"
+                          method="POST">
+
+                        <button type="submit"
+                                name="accion"
+                                value="disminuir"
+                                class="boton-cantidad">
+                            −
+                        </button>
+
+                    </form>
+
+                    <span class="numero-cantidad">
+                        {{ producto.cantidad }}
+                    </span>
+
+                    <form action="{{ url_for('actualizar_carrito', id=producto.id) }}"
+                          method="POST">
+
+                        <button type="submit"
+                                name="accion"
+                                value="aumentar"
+                                class="boton-cantidad">
+                            +
+                        </button>
+
+                    </form>
+
+                </div>
+
+                <form action="{{ url_for('eliminar_del_carrito', id=producto.id) }}"
+                      method="POST">
+
+                    <button type="submit" class="boton-eliminar-carrito">
+                        Eliminar producto
+                    </button>
+
+                </form>
+
+            </article>
+
+            {% endfor %}
+
+            <section class="resumen-carrito">
+
+                <h2>Total de la compra</h2>
+
+                <h1 class="precio">
+                    ${{ "{:,.0f}".format(total) }}
+                </h1>
+
+                <a href="{{ url_for('listar_productos') }}" class="boton">
+                    Seguir comprando
+                </a>
+
+            </section>
+
+        </section>
+
+        {% else %}
+
+        <section class="carrito-contenido">
+
+            <h2>Tu carrito está vacío</h2>
+
+            <p>Aún no has seleccionado ningún postre.</p>
+
+            <a href="{{ url_for('listar_productos') }}" class="boton">
+                Ver nuestros postres
+            </a>
+
+        </section>
+
+        {% endif %}
+
+    </main>
+
+    <footer>
+        <h3>DULCE COLOMBIA</h3>
+        <p>El sabor de nuestra tierra.</p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,114 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis pedidos - Dulce Colombia</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='estilos.css') }}">
+</head>
+<body>
+
+    <header class="encabezado">
+        <h2>DULCE COLOMBIA</h2>
+        <nav>
+            <a href="/">Inicio</a>
+            <a href="{{ url_for('listar_productos') }}">Productos</a>
+            <a href="{{ url_for('ver_carrito') }}">Mi carrito 🛒</a>
+            <a href="{{ url_for('mis_pedidos') }}">Mis pedidos</a>
+
+            <form action="{{ url_for('logout_cliente') }}" method="POST">
+                <button type="submit" class="boton-eliminar-carrito">
+                    Cerrar sesión
+                </button>
+            </form>
+        </nav>
+    </header>
+
+    <main class="contenedor">
+
+        <section class="titulo-productos">
+            <h1>Mis pedidos</h1>
+            <p>
+                Hola, {{ session.get('cliente_nombre') }}.
+                Aquí puedes consultar tus compras.
+            </p>
+        </section>
+
+        {% if pedidos %}
+
+            <section class="carrito-lista">
+
+                {% for pedido in pedidos %}
+
+                    <article class="tarjeta-producto">
+
+                        <h2>Pedido #{{ pedido.id }}</h2>
+
+                        <p>Fecha: {{ pedido.fecha.strftime('%d/%m/%Y %H:%M') if pedido.fecha else 'No disponible' }}</p>
+
+                        <p>Estado: {{ pedido.estado }}</p>
+
+                        <h3>Productos comprados</h3>
+
+                        {% for producto in pedido.productos %}
+
+                            <div>
+                                <p><strong>{{ producto[0] }}</strong></p>
+
+                                <p>
+                                    Precio unitario:
+                                    ${{ "{:,.0f}".format(producto[1]) }}
+                                </p>
+
+                                <p>
+                                    Cantidad: {{ producto[2] }}
+                                </p>
+
+                                <p>
+                                    Subtotal:
+                                    ${{ "{:,.0f}".format(producto[3]) }}
+                                </p>
+                            </div>
+
+                            <hr>
+
+                        {% endfor %}
+
+                        <h3 class="precio">
+                            Total del pedido:
+                            ${{ "{:,.0f}".format(pedido.total) }}
+                        </h3>
+
+                    </article>
+
+                {% endfor %}
+
+            </section>
+
+        {% else %}
+
+            <section class="carrito-contenido">
+                <h2>Aún no tienes pedidos</h2>
+
+                <p>
+                    Cuando realices una compra con tu cuenta,
+                    aparecerá aquí.
+                </p>
+
+                <a href="{{ url_for('listar_productos') }}" class="boton">
+                    Ver nuestros postres
+                </a>
+            </section>
+
+        {% endif %}
+
+    </main>
+
+    <footer>
+        <h3>DULCE COLOMBIA</h3>
+        <p>El sabor de nuestra tierra.</p>
+    </footer>
+
+</body>
+</html>

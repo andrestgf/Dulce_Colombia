@@ -1,0 +1,97 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dulce Colombia</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='estilos.css') }}">
+</head>
+
+<body>
+
+    <header class="encabezado">
+        <h2>DULCE COLOMBIA</h2>
+
+        <nav>
+            <a href="/">Inicio</a>
+            <a href="{{ url_for('listar_productos') }}">Productos</a>
+            <a href="#nosotros">Nosotros</a>
+
+            {% if session.get('cliente_id') %}
+
+                <a href="{{ url_for('mis_pedidos') }}">
+                    Mis pedidos
+                </a>
+
+                <form action="{{ url_for('logout_cliente') }}" method="POST">
+                    <button type="submit" class="boton">
+                        Cerrar sesión
+                    </button>
+                </form>
+
+            {% else %}
+
+                <a href="{{ url_for('login_cliente') }}">
+                    Ingresar
+                </a>
+
+                <a href="{{ url_for('registro') }}" class="boton">
+                    Registrarse
+                </a>
+
+            {% endif %}
+
+        </nav>
+    </header>
+
+    <main>
+
+        <section class="portada">
+
+            <div class="texto-portada">
+
+                <h1>DULCE COLOMBIA</h1>
+
+                {% if session.get('cliente_id') %}
+                    <h2>¡Hola, {{ session.get('cliente_nombre') }}!</h2>
+
+                    <p>TE EXTRAÑAMOS</p>
+                {% else %}
+                    <h2>Tradición colombiana en cada bocado</h2>
+
+                    <p>
+                        Sabores que enamoran y endulzan tus momentos.
+                    </p>
+                {% endif %}
+
+                <a href="{{ url_for('listar_productos') }}" class="boton">
+                    Descubrir nuestros postres
+                </a>
+
+            </div>
+
+        </section>
+
+        <section class="nosotros" id="nosotros">
+
+            <h2>Nuestra tradición</h2>
+
+            <p>
+                En Dulce Colombia celebramos los sabores
+                tradicionales de nuestro país con postres
+                preparados con mucho amor.
+            </p>
+
+        </section>
+
+    </main>
+
+    <footer id="contacto">
+        <h3>DULCE COLOMBIA</h3>
+        <p>El sabor de nuestra tierra.</p>
+    </footer>
+
+</body>
+</html>

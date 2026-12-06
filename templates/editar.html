@@ -1,0 +1,69 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editar producto - Dulce Colombia</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='estilos.css') }}">
+</head>
+
+<body>
+
+    <header class="encabezado">
+        <h2>DULCE COLOMBIA</h2>
+
+        <nav>
+            <a href="/">Inicio</a>
+            <a href="{{ url_for('listar_productos') }}">Productos</a>
+        </nav>
+    </header>
+
+    <main class="contenedor">
+
+        <section class="formulario-producto">
+
+            <h1>Editar producto</h1>
+
+            <p>Modifica la información del postre seleccionado.</p>
+
+            <form method="POST">
+
+                <label for="nombre">Nombre del postre</label>
+                <input type="text" id="nombre" name="nombre"
+                       value="{{ producto[1] }}" required>
+
+                <label for="descripcion">Descripción</label>
+                <textarea id="descripcion" name="descripcion"
+                          required>{{ producto[2] }}</textarea>
+
+                <label for="precio">Precio (COP)</label>
+                <input type="number" id="precio" name="precio"
+                       value="{{ producto[3] }}" min="1" required>
+
+                <label for="cantidad">Cantidad disponible</label>
+                <input type="number" id="cantidad" name="cantidad"
+                       value="{{ producto[4] }}" min="0" required>
+
+                <button type="submit" class="boton-guardar">
+                    Guardar cambios
+                </button>
+
+            </form>
+
+            <a href="{{ url_for('listar_productos') }}" class="volver">
+                Volver a productos
+            </a>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <h3>DULCE COLOMBIA</h3>
+        <p>El sabor de nuestra tierra.</p>
+    </footer>
+
+</body>
+</html>

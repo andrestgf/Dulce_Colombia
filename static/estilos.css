@@ -1,0 +1,514 @@
+
+
+/* =================================
+   DULCE COLOMBIA - ESTILO GENERAL
+================================= */
+
+:root {
+    --cafe-oscuro: rgba(0, 0, 0, 0.993);
+    --cafe: #493024;
+    --dorado: #d4af68;
+    --dorado-claro: #edcf91;
+    --crema: #f5ebdd;
+    --blanco: #ffffff;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Georgia, serif;
+    background-color: var(--crema);
+    color: var(--cafe);
+}
+
+/* ENCABEZADOS */
+
+h1, h2, h3 {
+    text-align: center;
+}
+
+/* ENLACES */
+
+a {
+    text-decoration: none;
+}
+
+/* ENCABEZADO Y MENÚ */
+
+.encabezado {
+    background-color: var(--cafe-oscuro);
+    padding: 18px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.encabezado h2 {
+    color: var(--dorado);
+    letter-spacing: 4px;
+    font-size: 25px;
+}
+
+.encabezado nav a {
+    color: var(--crema);
+    margin: 0 12px;
+    font-size: 16px;
+    transition: color 0.3s;
+}
+
+.encabezado nav a:hover {
+    color: var(--dorado);
+}
+
+/* PORTADA CON FOTOGRAFÍA DE FONDO */
+
+.portada {
+    background:
+        linear-gradient(
+            rgba(35, 17, 10, 0.48),
+            rgba(35, 17, 10, 0.48)
+        ),
+        url("/static/Dulce.png");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    width: 100%;
+    min-height: 600px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+
+    padding: 40px 20px;
+}
+
+/* TEXTO ENCIMA DE LA FOTOGRAFÍA */
+
+.texto-portada {
+    max-width: 850px;
+}
+
+.texto-portada h1 {
+    color: var(--dorado);
+    font-size: 55px;
+    letter-spacing: 5px;
+    text-shadow: 2px 3px 6px #000000;
+    margin-bottom: 20px;
+}
+
+.texto-portada h2 {
+    color: var(--dorado-claro);
+    font-size: 27px;
+    text-shadow: 2px 2px 5px #000000;
+}
+
+.texto-portada p {
+    color: var(--blanco);
+    font-size: 19px;
+    text-shadow: 2px 2px 5px #000000;
+    line-height: 1.6;
+}
+
+/* BOTONES */
+
+.boton {
+    display: inline-block;
+    background-color: var(--dorado);
+    color: var(--cafe-oscuro);
+    padding: 14px 28px;
+    border-radius: 5px;
+    font-weight: bold;
+    margin-top: 18px;
+    transition: background-color 0.3s;
+}
+
+.boton:hover {
+    background-color: var(--dorado-claro);
+}
+
+/* CONTENEDOR DE PRODUCTOS */
+
+.contenedor {
+    width: 95%;
+    max-width: 1200px;
+    margin: 30px auto;
+}
+
+/* TABLAS */
+
+table {
+    width: 90%;
+    margin: 25px auto;
+    border-collapse: collapse;
+    background-color: var(--blanco);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+th {
+    background-color: var(--cafe-oscuro);
+    color: var(--dorado);
+    padding: 14px;
+}
+
+td {
+    padding: 12px;
+    text-align: center;
+    border-bottom: 1px solid #eadcc8;
+}
+
+/* BOTONES DE TABLAS */
+
+button {
+    background-color: var(--cafe);
+    color: var(--blanco);
+    border: none;
+    padding: 10px 18px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: var(--dorado);
+    color: var(--cafe-oscuro);
+}
+
+td form {
+    display: inline-block;
+    margin-left: 5px;
+}
+
+/* FORMULARIOS */
+
+input {
+    padding: 10px;
+    border: 1px solid var(--dorado);
+    border-radius: 6px;
+    margin-top: 5px;
+}
+
+/* SECCIÓN NOSOTROS */
+
+.nosotros {
+    text-align: center;
+    padding: 55px 20px;
+    background-color: var(--crema);
+}
+
+.nosotros h2 {
+    color: #1d1406;
+}
+
+.nosotros p {
+    max-width: 650px;
+    margin: auto;
+    line-height: 1.8;
+}
+
+/* PIE DE PÁGINA */
+
+footer {
+    background-color: var(--cafe-oscuro);
+    color: var(--crema);
+    text-align: center;
+    padding: 25px;
+}
+
+footer h3 {
+    color: var(--dorado);
+}
+
+/* ADAPTACIÓN PARA CELULARES */
+
+@media (max-width: 700px) {
+    .encabezado {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .encabezado nav a {
+        margin: 5px;
+    }
+
+    .portada {
+        min-height: 480px;
+    }
+
+    .texto-portada h1 {
+        font-size: 35px;
+    }
+
+    .texto-portada h2 {
+        font-size: 22px;
+    }
+}
+
+
+/* =================================
+   CATÁLOGO DE PRODUCTOS
+================================= */
+
+.titulo-productos {
+    text-align: center;
+    padding: 45px 15px;
+}
+
+.titulo-productos h1 {
+    color: var(--cafe-oscuro);
+    font-size: 36px;
+}
+
+.titulo-productos p {
+    color: var(--cafe);
+    font-size: 18px;
+    margin-bottom: 25px;
+}
+
+.catalogo {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 25px;
+    padding: 20px 0 50px;
+}
+
+.tarjeta-producto {
+    background-color: var(--blanco);
+    border: 1px solid #e5d2b5;
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 5px 15px rgba(43, 23, 15, 0.10);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.tarjeta-producto:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 9px 22px rgba(43, 23, 15, 0.16);
+}
+
+.etiqueta {
+    color: #a77c39;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.detalle-producto h2 {
+    color: var(--cafe-oscuro);
+    font-size: 23px;
+    margin: 15px 0;
+}
+
+.detalle-producto p {
+    line-height: 1.6;
+}
+
+.precio {
+    color: #a77c39;
+    font-size: 25px;
+    margin: 20px 0 10px;
+}
+
+.cantidad {
+    color: #776456;
+}
+
+.acciones-producto {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+}
+
+.boton-editar,
+.boton-eliminar {
+    display: inline-block;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 6px;
+    text-decoration: none;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.boton-editar {
+    background-color: var(--dorado);
+    color: var(--cafe-oscuro);
+}
+
+.boton-eliminar {
+    background-color: var(--cafe-oscuro);
+    color: white;
+}
+
+.boton-eliminar:hover {
+    background-color: #7d3024;
+}
+
+.sin-productos {
+    text-align: center;
+    padding: 30px;
+}
+
+/* FORMULARIO DE PRODUCTOS */
+
+.formulario-producto {
+    max-width: 550px;
+    margin: 45px auto;
+    padding: 35px;
+    background-color: white;
+    border: 1px solid #e5d2b5;
+    border-radius: 12px;
+    box-shadow: 0 5px 18px rgba(43, 23, 15, 0.10);
+}
+
+.formulario-producto h1 {
+    color: var(--cafe-oscuro);
+}
+
+.formulario-producto p {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.formulario-producto label {
+    display: block;
+    margin-top: 18px;
+    font-weight: bold;
+    color: var(--cafe);
+}
+
+.formulario-producto input,
+.formulario-producto textarea {
+    width: 100%;
+    padding: 12px;
+    margin-top: 8px;
+    border: 1px solid var(--dorado);
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 15px;
+}
+
+.formulario-producto textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.boton-guardar {
+    width: 100%;
+    margin-top: 25px;
+    padding: 14px;
+    background-color: var(--dorado);
+    color: var(--cafe-oscuro);
+    font-weight: bold;
+    font-size: 16px;
+}
+
+.volver {
+    display: block;
+    text-align: center;
+    margin-top: 20px;
+    color: #a77c39;
+}
+
+/* CARRITO DE COMPRAS */
+
+.carrito-contenido {
+    max-width: 750px;
+    margin: 20px auto 60px;
+    padding: 45px 25px;
+    background-color: white;
+    border: 1px solid #e5d2b5;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 5px 18px rgba(43, 23, 15, 0.10);
+}
+
+.carrito-contenido p {
+    font-size: 18px;
+    margin-bottom: 25px;
+}
+
+/* LISTA DEL CARRITO */
+
+.carrito-lista {
+    max-width: 850px;
+    margin: 20px auto 50px;
+}
+
+.resumen-carrito {
+    background-color: white;
+    border: 1px solid #e5d2b5;
+    border-radius: 12px;
+    padding: 30px;
+    margin-top: 25px;
+    text-align: center;
+    box-shadow: 0 5px 18px rgba(43, 23, 15, 0.10);
+}
+
+.resumen-carrito h2 {
+    color: var(--cafe-oscuro);
+}
+/* CONTROLES DE CANTIDAD DEL CARRITO */
+
+.controles-cantidad {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin: 15px 0;
+}
+
+.controles-cantidad form {
+    margin: 0;
+}
+
+.boton-cantidad {
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    font-size: 22px;
+    font-weight: bold;
+    background-color: var(--dorado);
+    color: var(--cafe-oscuro);
+}
+
+.numero-cantidad {
+    font-size: 20px;
+    font-weight: bold;
+    min-width: 25px;
+    text-align: center;
+}
+
+.boton-eliminar-carrito {
+    margin-top: 10px;
+    background-color: #7d3024;
+    color: white;
+    padding: 10px 18px;
+    border-radius: 6px;
+}
+
+.boton-eliminar-carrito:hover {
+    background-color: #a33e2e;
+}
+
+/* Organizar los botones del menú en una sola línea */
+.encabezado nav {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+/* Evitar que el formulario de cerrar sesión baje */
+.encabezado nav form {
+    display: inline-flex;
+    margin: 0;
+    padding: 0;
+}

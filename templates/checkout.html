@@ -1,0 +1,119 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finalizar compra - Dulce Colombia</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='estilos.css') }}">
+</head>
+<body>
+
+    <header class="encabezado">
+        <h2>DULCE COLOMBIA</h2>
+        <nav>
+            <a href="/">Inicio</a>
+            <a href="{{ url_for('listar_productos') }}">Productos</a>
+            <a href="{{ url_for('ver_carrito') }}">Mi carrito</a>
+        </nav>
+    </header>
+
+    <main class="contenedor">
+
+        {% if confirmado %}
+
+            <section class="carrito-contenido">
+                <h1>¡Compra realizada con éxito!</h1>
+                <p>Gracias por comprar en Dulce Colombia.</p>
+                <h2>Tu pedido es el número #{{ pedido_id }}</h2>
+                <p>Nombre: {{ nombre }}</p>
+                <p>Correo: {{ correo }}</p>
+                <h2 class="precio">
+                    Total pagado: ${{ "{:,.0f}".format(total) }}
+                </h2>
+
+                <p>Tu pedido quedó registrado correctamente.</p>
+
+                {% if session.get('cliente_id') %}
+                    <a href="{{ url_for('mis_pedidos') }}" class="boton">
+                        Ver mis pedidos
+                    </a>
+                {% endif %}
+
+                <a href="{{ url_for('listar_productos') }}" class="boton">
+                    Seguir comprando
+                </a>
+            </section>
+
+        {% else %}
+
+            <section class="titulo-productos">
+                <h1>Finalizar compra</h1>
+                <p>Completa tus datos para realizar tu pedido.</p>
+            </section>
+
+            {% if error %}
+                <p class="mensaje-error">{{ error }}</p>
+            {% endif %}
+
+            <section class="carrito-contenido">
+
+                <h2>Datos del cliente</h2>
+
+                <form action="{{ url_for('checkout') }}" method="POST">
+
+                    <label>Nombre completo:</label>
+                    <input
+                        type="text"
+                        name="nombre"
+                        value="{{ nombre or '' }}"
+                        {% if session.get('cliente_id') %}readonly{% endif %}
+                        required
+                    >
+
+                    <label>Correo electrónico:</label>
+                    <input
+                        type="email"
+                        name="correo"
+                        value="{{ correo or '' }}"
+                        {% if session.get('cliente_id') %}readonly{% endif %}
+                        required
+                    >
+
+                    <h2>Resumen de la compra</h2>
+
+                    {% for producto in productos %}
+                        <article class="tarjeta-producto">
+                            <h3>{{ producto.nombre }}</h3>
+                            <p>{{ producto.cantidad }} unidades</p>
+                            <p>
+                                Precio: ${{ "{:,.0f}".format(producto.precio) }}
+                            </p>
+                            <p>
+                                Subtotal: ${{ "{:,.0f}".format(producto.subtotal) }}
+                            </p>
+                        </article>
+                    {% endfor %}
+
+                    <h2 class="precio">
+                        Total: ${{ "{:,.0f}".format(total) }}
+                    </h2>
+
+                    <button type="submit" class="boton">
+                        Confirmar pedido
+                    </button>
+
+                </form>
+            </section>
+
+        {% endif %}
+
+    </main>
+
+    <footer>
+        <h3>DULCE COLOMBIA</h3>
+        <p>El sabor de nuestra tierra.</p>
+    </footer>
+
+</body>
+</html>

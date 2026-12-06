@@ -1,0 +1,73 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar sesión - Dulce Colombia</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='estilos.css') }}">
+</head>
+
+<body>
+
+    <header class="encabezado">
+        <h2>DULCE COLOMBIA</h2>
+
+        <nav>
+            <a href="/">Inicio</a>
+            <a href="{{ url_for('listar_productos') }}">Productos</a>
+        </nav>
+    </header>
+
+    <main class="contenedor">
+
+        <section class="carrito-contenido">
+
+            <h1>Bienvenido de nuevo</h1>
+            <p>Ingresa a tu cuenta para consultar tus pedidos.</p>
+
+            {% if error %}
+                <p style="color: #a33e2e;">{{ error }}</p>
+            {% endif %}
+
+            <form action="{{ url_for('login_cliente') }}" method="POST">
+
+                <label for="correo">Correo electrónico</label>
+                <input
+                    type="email"
+                    id="correo"
+                    name="correo"
+                    required
+                >
+
+                <label for="contrasena">Contraseña</label>
+                <input
+                    type="password"
+                    id="contrasena"
+                    name="contrasena"
+                    required
+                >
+
+                <button type="submit" class="boton-guardar">
+                    Iniciar sesión
+                </button>
+
+            </form>
+
+            <p>
+                ¿Todavía no tienes cuenta?
+                <a href="{{ url_for('registro') }}">Regístrate aquí</a>
+            </p>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <h3>DULCE COLOMBIA</h3>
+        <p>El sabor de nuestra tierra.</p>
+    </footer>
+
+</body>
+</html>

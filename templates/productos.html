@@ -1,0 +1,87 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Productos - Dulce Colombia</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='estilos.css') }}">
+</head>
+
+<body>
+
+    <header class="encabezado">
+        <h2>DULCE COLOMBIA</h2>
+
+        <nav>
+            <a href="/">Inicio</a>
+            <a href="{{ url_for('listar_productos') }}">Productos</a>
+            <a href="{{ url_for('ver_carrito') }}">Mi carrito 🛒</a>
+            <a href="/#nosotros">Nosotros</a>
+            <a href="/#contacto">Contacto</a>
+        </nav>
+    </header>
+
+    <main class="contenedor">
+
+        <section class="titulo-productos">
+            <h1>Nuestros deliciosos postres</h1>
+            <p>Descubre los sabores tradicionales de Colombia.</p>
+        </section>
+
+        <section class="catalogo">
+
+            {% for producto in productos %}
+
+            <article class="tarjeta-producto">
+
+                <div class="detalle-producto">
+
+                    <span class="etiqueta">Dulce Colombia</span>
+
+                    <h2>{{ producto[1] }}</h2>
+
+                    <p>{{ producto[2] }}</p>
+
+                    <h3 class="precio">
+                        ${{ "{:,.0f}".format(producto[3]) }}
+                    </h3>
+
+                    <p class="cantidad">
+                        Disponibles: {{ producto[4] }}
+                    </p>
+
+                    <form action="{{ url_for('agregar_carrito', id=producto[0]) }}"
+                          method="POST">
+
+                        <button type="submit" class="boton-guardar">
+                            Agregar al carrito 🛒
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </article>
+
+            {% else %}
+
+            <p class="sin-productos">
+                Todavía no hay productos registrados.
+            </p>
+
+            {% endfor %}
+
+        </section>
+
+    </main>
+
+    <footer id="contacto">
+        <h3>DULCE COLOMBIA</h3>
+        <p>El sabor de nuestra tierra.</p>
+    </footer>
+
+</body>
+</html>
+

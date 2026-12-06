@@ -1,0 +1,97 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel administrativo - Dulce Colombia</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='estilos.css') }}">
+</head>
+
+<body>
+
+    <header class="encabezado">
+        <h2>DULCE COLOMBIA</h2>
+
+        <nav>
+            <a href="/">Inicio</a>
+            <a href="{{ url_for('listar_productos') }}">Ver tienda</a>
+
+            <form action="{{ url_for('logout') }}" method="POST">
+                <button type="submit" class="boton-eliminar-carrito">
+                    Cerrar sesión
+                </button>
+            </form>
+        </nav>
+    </header>
+
+    <main class="contenedor">
+
+        <section class="titulo-productos">
+            <h1>Panel de administración</h1>
+            <p>Gestiona los productos de tu tienda.</p>
+
+            <a href="{{ url_for('agregar_producto') }}" class="boton">
+                + Agregar nuevo producto
+            </a>
+        </section>
+
+        <section class="catalogo">
+
+            {% for producto in productos %}
+
+            <article class="tarjeta-producto">
+
+                <div class="detalle-producto">
+
+                    <span class="etiqueta">Administración</span>
+
+                    <h2>{{ producto[1] }}</h2>
+
+                    <p>{{ producto[2] }}</p>
+
+                    <h3 class="precio">
+                        ${{ "{:,.0f}".format(producto[3]) }}
+                    </h3>
+
+                    <p class="cantidad">
+                        Existencias: {{ producto[4] }}
+                    </p>
+
+                    <a href="{{ url_for('editar_producto', id=producto[0]) }}"
+                       class="boton">
+                        Editar producto
+                    </a>
+
+                    <form action="{{ url_for('eliminar_producto', id=producto[0]) }}"
+                          method="POST"
+                          onsubmit="return confirm('¿Estás seguro de eliminar este producto?');">
+
+                        <button type="submit" class="boton-eliminar-carrito">
+                            Eliminar producto
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </article>
+
+            {% else %}
+
+            <p>No hay productos registrados.</p>
+
+            {% endfor %}
+
+        </section>
+
+    </main>
+
+    <footer>
+        <h3>DULCE COLOMBIA</h3>
+        <p>El sabor de nuestra tierra.</p>
+    </footer>
+
+</body>
+</html>
